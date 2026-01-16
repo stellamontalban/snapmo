@@ -1,65 +1,87 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link"; // Import the Link component
+import { Button } from "@/components/ui/button";
+import Noise from '@/components/ui/Noise'; 
+import { Passion_One, Inter } from "next/font/google"; 
+import DarkVeil from '@/components/ui/DarkVeil';
+import Footer from "@/components/shared/footer";
+import { cn } from "@/lib/utils";
+
+const passionOne = Passion_One({
+  subsets: ["latin"],
+  weight: ["900"],
+});
+
+const inter = Inter({ subsets: ["latin"] });
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className={cn(
+      "relative flex flex-col min-h-dvh bg-[#020202] overflow-hidden selection:bg-white selection:text-black",
+      inter.className
+    )}>
+      
+      {/* Background Layers */}
+      <div className="absolute inset-0 z-0">
+        <DarkVeil /> 
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 z-[1]" />
+      </div>
+      
+      <Noise
+        patternSize={250}
+        patternScaleX={1}
+        patternScaleY={1}
+        patternRefreshInterval={2}
+        patternAlpha={15}
+      />
+
+<main className="relative z-10 flex-grow flex flex-col items-center justify-center px-4 py-16 md:py-0">
+
+        <section className="flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-1000">
+          
+          <div className="relative">
+          <h1 className={cn(
+              passionOne.className,
+              "text-[clamp(7rem,18vw,10rem)] md:text-[14rem] leading-[0.85] tracking-tighter text-white drop-shadow-2xl"
+            )}
+          >
+            snapmo
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          </div>
+          
+          <p className="mt-5 text-[10px] md:text-xs font-light text-gray-400 tracking-[0.9em] opacity-60">
+            snap your moment
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <div className="mt-12">
+            {/* Wrap the Button in Link to navigate to /strip */}
+            <Link href="/strip">
+              <Button 
+                className="
+                  h-auto
+                  bg-white/5 backdrop-blur-md
+                  py-2.5 px-6
+                  border border-white/10 
+                  rounded-full 
+                  text-[9px]
+                  tracking-[0.4em]
+                  font-medium text-white 
+                  hover:bg-white hover:text-black
+                  transition-all duration-500 
+                  cursor-pointer uppercase
+                "
+              >
+                Start
+              </Button>
+            </Link>
+          </div>
+        </section>
       </main>
+
+      <div className="absolute bottom-0 w-full">
+        <Footer />
+      </div>
     </div>
   );
 }
