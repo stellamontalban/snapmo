@@ -11,7 +11,11 @@ export default function Customizer({ layout, photos, onReset }: { layout: StripL
 
   const handleDownload = async () => {
     if (stripRef.current === null) return;
-    const dataUrl = await toPng(stripRef.current, { cacheBust: true });
+    const dataUrl = await toPng(stripRef.current, {
+      cacheBust: true,
+      pixelRatio: window.devicePixelRatio || 2,
+    });
+    
     const link = document.createElement('a');
     link.download = `snapmo-${Date.now()}.png`;
     link.href = dataUrl;
@@ -35,19 +39,18 @@ export default function Customizer({ layout, photos, onReset }: { layout: StripL
 
         {/* The Photos Layer */}
         {layout.slots.map((slot, i) => (
-          <div
-            key={i}
-            className={`absolute z-10 ${filter}`}
-            style={{
-              left: slot.x,
-              top: slot.y,
-              width: slot.w,
-              height: slot.h,
-              backgroundImage: `url(${photos[i]})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center"
-            }}
-          />
+          <img
+          src={photos[i]}
+          className="absolute z-10 object-cover"
+          style={{
+            left: slot.x,
+            top: slot.y,
+            width: slot.w,
+            height: slot.h,
+          }}
+          crossOrigin="anonymous"
+        />
+        
         ))}
       </div>
       
