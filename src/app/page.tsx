@@ -23,8 +23,8 @@ export default function Home() {
     )}>
       
       {/* Background Layers */}
-      <div className="absolute inset-0 z-0">
-        <DarkVeil /> 
+      <div className="absolute inset-0 z-0"> 
+        <DarkVeil />  {/* Use the DarkVeil component here */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 z-[1]" />
       </div>
       

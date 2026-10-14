@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { StripLayout } from "@/lib/types";
 
@@ -8,6 +8,20 @@ import { StripLayout } from "@/lib/types";
 export default function Customizer({ layout, photos, onReset }: { layout: StripLayout, photos: string[], onReset: () => void }) {
   const stripRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState("");
+  const [scale, setScale] = useState(1);
+
+  // Shrink the on-screen strip to fit the window. Only the preview is scaled;
+  // the download below still exports the strip at full size.
+  useLayoutEffect(() => {
+    const fit = () => {
+      const byHeight = (window.innerHeight - 200) / layout.height; // leave room for the buttons
+      const byWidth = (window.innerWidth - 32) / layout.width;
+      setScale(Math.min(1, byHeight, byWidth));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [layout.width, layout.height]);
 
   const handleDownload = async () => {
     if (stripRef.current === null) return;
@@ -25,7 +39,9 @@ export default function Customizer({ layout, photos, onReset }: { layout: StripL
 
   return (
     <div className="flex flex-col items-center py-10 bg-zinc-50">
-      {/* The Visual Strip */}
+      {/* The Visual Strip (wrapper takes the scaled size; the strip itself stays full size) */}
+      <div style={{ width: layout.width * scale, height: layout.height * scale }}>
+      <div style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}>
       <div 
         ref={stripRef}
         className="relative bg-white shadow-2xl overflow-hidden"
@@ -40,6 +56,8 @@ export default function Customizer({ layout, photos, onReset }: { layout: StripL
         {/* The Photos Layer */}
         {layout.slots.map((slot, i) => (
           <img
+          key={i}
+          alt=""
           src={photos[i]}
           className="absolute z-10 object-cover"
           style={{
@@ -52,6 +70,8 @@ export default function Customizer({ layout, photos, onReset }: { layout: StripL
         />
         
         ))}
+      </div>
+      </div>
       </div>
       
 

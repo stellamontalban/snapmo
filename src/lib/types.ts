@@ -13,28 +13,31 @@ export interface StripLayout {
 
 // MAKE SURE THIS IS HERE
 export const STRIP_TEMPLATES: Record<string, StripLayout> = {
+  // Dimensions are the SVG frames scaled up; every slot is 3:4 portrait.
   "2x6": {
     id: "2x6",
     name: "Classic 2x6",
     file: "/assets/strip2X6.svg",
-    width: 300,
-    height: 900,
+    width: 285,
+    height: 1380,
     slots: [
-      { x: 25, y: 50, w: 250, h: 180 },
-      { x: 25, y: 250, w: 250, h: 180 },
-      { x: 25, y: 450, w: 250, h: 180 },
-      { x: 25, y: 650, w: 250, h: 180 },
+      { x: 17, y: 17, w: 251, h: 334 },
+      { x: 17, y: 354, w: 251, h: 334 },
+      { x: 17, y: 692, w: 251, h: 334 },
+      { x: 17, y: 1029, w: 251, h: 334 },
     ],
   },
   "4x2": {
     id: "4x2",
     name: "Wide 4x2",
     file: "/assets/strip4x2.svg",
-    width: 800,
-    height: 400,
+    width: 642,
+    height: 948,
     slots: [
-      { x: 10, y: 10, w: 185, h: 185 },
-      { x: 205, y: 10, w: 185, h: 185 },
+      { x: 40, y: 38, w: 275, h: 382 },
+      { x: 325, y: 38, w: 275, h: 382 },
+      { x: 40, y: 432, w: 275, h: 382 },
+      { x: 325, y: 432, w: 275, h: 382 },
     ],
   },
 };
