@@ -21,7 +21,11 @@ export default function StripCameraPage() {
   }, [redirect, router]);
 
   const handleComplete = (photos: string[]) => {
-    if (!savePhotos(photos)) return;
+    if (!savePhotos(photos)) {
+      alert("The photos could not be saved in this tab. Please choose a frame and try again.");
+      router.replace("/strip");
+      return;
+    }
     router.push("/strip/collect");
   };
 

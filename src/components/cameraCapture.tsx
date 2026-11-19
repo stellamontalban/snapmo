@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { applyClassicBooth, classicBoothPreset, classicBlackPreset, type LevelsMemory } from "@/lib/vintage";
+import { encodeSessionPhoto } from "@/lib/cameraPreview";
 
 type FilterId = "original" | "classic" | "black";
 const FILTERS: [string, FilterId][] = [
@@ -153,7 +154,7 @@ export default function CameraCapture({ layout, onComplete }: Props) {
 
     if (filtered) applyClassicBooth(canvas, preset);
 
-    return canvas.toDataURL("image/png");
+    return encodeSessionPhoto(canvas);
   };
 
   const startSession = async () => {
