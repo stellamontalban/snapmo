@@ -84,10 +84,12 @@ test("reports storage quota failures", async () => {
 test("redirects stages whose prerequisites are missing", async () => {
   const { getStripRedirect } = await loadStripSession();
   const photos = ["data:image/png;base64,photo"];
+  const completePhotos = Array.from({ length: 4 }, (_, index) => `data:image/png;base64,photo-${index}`);
 
   assert.equal(getStripRedirect("camera", null, null), "/strip");
   assert.equal(getStripRedirect("camera", "2x6", null), null);
   assert.equal(getStripRedirect("collect", "2x6", null), "/strip");
   assert.equal(getStripRedirect("collect", null, photos), "/strip");
-  assert.equal(getStripRedirect("collect", "2x6", photos), null);
+  assert.equal(getStripRedirect("collect", "2x6", photos), "/strip");
+  assert.equal(getStripRedirect("collect", "2x6", completePhotos), null);
 });

@@ -81,6 +81,8 @@ export function getStripRedirect(
   photos: string[] | null,
 ) {
   if (!isLayoutId(layoutId)) return "/strip" as const;
-  if (stage === "collect" && !isPhotos(photos)) return "/strip" as const;
+  if (stage === "collect" && (!isPhotos(photos) || photos.length !== STRIP_TEMPLATES[layoutId].slots.length)) {
+    return "/strip" as const;
+  }
   return null;
 }
