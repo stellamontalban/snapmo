@@ -1,30 +1,58 @@
-// src/components/shared/footer.tsx
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Passion_One } from "next/font/google";
 
-export default function Footer() {  
-    return (
-        <footer className="w-full py-10 px-6 md:px-12 relative z-10">
-            {/* This inner div is the secret. It must match the max-width 
-               of the content in your page.tsx to look aligned.
-            */}
-            <div className="max-w-4xl mx-auto flex justify-center  pt-8">
-                <nav className="flex items-center space-x-10">
-                    <FooterLink href="/about">About</FooterLink>
-                    <FooterLink href="/privacy">Policy Policy</FooterLink>
-                    <FooterLink href="/contact">Contact</FooterLink>
-                </nav>
-            </div>
-        </footer>
-    );
-}
+const passionOne = Passion_One({
+  subsets: ["latin"],
+  weight: "900",
+});
 
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+const links = [
+  ["/about", "About"],
+  ["/privacy", "Policy"],
+  ["/contact", "Contact"],
+] as const;
+
+export default function SiteNavigation() {
+  const pathname = usePathname();
+
   return (
-    <Link 
-      href={href} 
-      className="text-[10px] font-mono uppercase tracking-[0.4em] text-gray-500 transition-all duration-500 hover:text-white hover:tracking-[0.5em]"
+    <header
+      className="pointer-events-none fixed inset-x-0 z-[90] flex justify-center px-20"
+      style={{ top: "calc(1rem + env(safe-area-inset-top, 0px))" }}
     >
-      {children}
-    </Link>
+      <nav
+        aria-label="Site navigation"
+        className="pointer-events-auto flex items-center gap-0 rounded-2xl border border-white/14 bg-[rgb(24_24_27/86%)] p-1 text-white sm:gap-1 sm:p-1.5 dark:border-white/65 dark:bg-white/90 dark:text-zinc-950"
+      >
+        <Link
+          href="/"
+          aria-label="Snapmo home"
+          className={`${passionOne.className} flex min-h-11 items-center border-r border-white/15 px-2 text-sm leading-none tracking-[-0.03em] sm:px-3 sm:text-base dark:border-black/15`}
+        >
+          snapmo
+        </Link>
+        {links.map(([href, label]) => {
+          const active = pathname === href;
+
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-11 touch-manipulation select-none items-center rounded-xl px-2 text-[9px] font-bold uppercase tracking-[0.16em] transition-[background-color,transform] active:translate-y-0.5 [-webkit-touch-callout:none] sm:px-4 ${
+                active
+                  ? "bg-white/15 dark:bg-black/10"
+                  : "hover:bg-white/10 dark:hover:bg-black/5"
+              }`}
+            >
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+    </header>
   );
 }

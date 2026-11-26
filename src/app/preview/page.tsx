@@ -61,16 +61,16 @@ export default function CameraCapture({ layout, onComplete }: { layout: StripLay
   };
 
   return (
-    <div className="relative w-full flex flex-col items-center justify-center p-4">
+    <div className="relative flex min-h-dvh w-full flex-col items-center justify-center bg-zinc-100 p-4 text-zinc-950 dark:bg-zinc-950 dark:text-white">
       <Noise patternAlpha={15} />
 
       <div className="relative z-10 flex flex-col items-center gap-8">
-        <h2 className="text-[10px] tracking-[0.5em] uppercase text-white/40">
+        <h2 className="text-[10px] tracking-[0.5em] uppercase text-black/50 dark:text-white/40">
           {isCapturing ? "Capturing..." : "Live Preview"}
         </h2>
 
         {/* Camera Feed */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl w-[600px] h-[400px]">
+        <div className="relative overflow-hidden rounded-2xl border border-black/10 shadow-2xl w-[600px] h-[400px] dark:border-white/10">
           <video
             ref={videoRef}
             autoPlay
@@ -87,14 +87,14 @@ export default function CameraCapture({ layout, onComplete }: { layout: StripLay
 
         {/* Filter Selection UI (Only show before capturing) */}
         {!isCapturing && (
-          <div className="flex gap-4 p-2 rounded-full border border-white/10">
+          <div className="flex gap-4 p-2 rounded-full border border-black/10 dark:border-white/10">
             {FILTERS.map((f) => (
               <button
                 key={f.name}
                 onClick={() => setActiveFilter(f.style)}
                 className={cn(
-                  "px-6 py-2 rounded-full text-[9px] uppercase tracking-widest transition-all",
-                  activeFilter === f.style ? "bg-white text-black" : "text-white/60 hover:text-white"
+                  "snapmo-button snapmo-button-compact",
+                  activeFilter === f.style ? "snapmo-button-primary" : "snapmo-button-secondary"
                 )}
               >
                 {f.name}
@@ -106,9 +106,9 @@ export default function CameraCapture({ layout, onComplete }: { layout: StripLay
         {!isCapturing && (
           <Button 
             onClick={startSequence}
-            className="mt-4 bg-white text-black rounded-full px-12 py-6 uppercase tracking-[0.3em] text-[10px]"
+            className="mt-4 px-12"
           >
-            Start Session
+            Capture
           </Button>
         )}
       </div>

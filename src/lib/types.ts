@@ -1,11 +1,12 @@
 // src/lib/types.ts
 
+import { createStripSlots } from "./stripLayout.ts";
+
 export type Step = "SELECT_STRIP" | "CAMERA" | "CUSTOMIZE";
 
 export interface StripLayout {
   id: string;
   name: string;
-  file: string;
   width: number;
   height: number;
   slots: { x: number; y: number; w: number; h: number }[];
@@ -16,28 +17,48 @@ export const STRIP_TEMPLATES: Record<string, StripLayout> = {
   // Dimensions are the SVG frames scaled up; every slot is 3:4 portrait.
   "2x6": {
     id: "2x6",
-    name: "Classic 2x6",
-    file: "/assets/strip2X6.svg",
+    name: "Vertical Photo Strip",
     width: 285,
     height: 1380,
-    slots: [
-      { x: 17, y: 17, w: 251, h: 334 },
-      { x: 17, y: 354, w: 251, h: 334 },
-      { x: 17, y: 692, w: 251, h: 334 },
-      { x: 17, y: 1029, w: 251, h: 334 },
-    ],
+    slots: createStripSlots({
+      width: 285,
+      height: 1380,
+      rows: 4,
+      columns: 1,
+      padding: { top: 17, right: 17, bottom: 17, left: 17 },
+      rowGap: 3,
+      columnGap: 0,
+    }),
   },
   "4x2": {
     id: "4x2",
-    name: "Wide 4x2",
-    file: "/assets/strip4x2.svg",
+    name: "Grid Photo Strip",
     width: 642,
     height: 948,
-    slots: [
-      { x: 40, y: 38, w: 275, h: 382 },
-      { x: 325, y: 38, w: 275, h: 382 },
-      { x: 40, y: 432, w: 275, h: 382 },
-      { x: 325, y: 432, w: 275, h: 382 },
-    ],
+    slots: createStripSlots({
+      width: 642,
+      height: 948,
+      rows: 2,
+      columns: 2,
+      padding: { top: 38, right: 40, bottom: 134, left: 40 },
+      rowGap: 12,
+      columnGap: 10,
+      alignY: "start",
+    }),
+  },
+  "landscape-4": {
+    id: "landscape-4",
+    name: "Horizontal Photo Strip",
+    width: 1380,
+    height: 480,
+    slots: createStripSlots({
+      width: 1380,
+      height: 480,
+      rows: 1,
+      columns: 4,
+      padding: { top: 17, right: 17, bottom: 17, left: 17 },
+      rowGap: 0,
+      columnGap: 8,
+    }),
   },
 };

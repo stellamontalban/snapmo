@@ -1,26 +1,11 @@
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import Footer from "@/components/shared/footer";
 
 export default function PrivacyPage() {
   const fadeIn = "animate-in fade-in duration-1000 fill-mode-both";
   
   return (
-    <div className="flex flex-col min-h-screen bg-[#050505] text-white selection:bg-white selection:text-black">
+    <div className="flex flex-col min-h-screen bg-zinc-50 text-zinc-950 selection:bg-black selection:text-white dark:bg-[#050505] dark:text-white dark:selection:bg-white dark:selection:text-black">
       
-      {/* Persistent Header */}
-      <header className="fixed top-0 w-full z-50 px-6 py-8 md:px-12 flex justify-between items-center mix-blend-difference">
-        <Link href="/" className="group flex items-center gap-2 overflow-hidden">
-          <span className="text-sm font-medium tracking-tighter transition-transform duration-500 group-hover:-translate-y-full inline-block">
-            &larr; Back
-          </span>
-          <span className="absolute text-sm font-medium tracking-tighter transition-transform duration-500 translate-y-full group-hover:translate-y-0 inline-block">
-            Home?
-          </span>
-        </Link>
-        <div className="h-[1px] w-12 bg-white/20 hidden md:block" />
-      </header>
-
       <main className="flex-grow flex flex-col items-center px-6 pt-40 pb-24">
         <div className={cn("max-w-4xl w-full", fadeIn)}>
           
@@ -35,7 +20,7 @@ export default function PrivacyPage() {
           </section>
 
           {/* Policy Content - Editorial Grid */}
-          <div className="space-y-24 border-t border-white/10 pt-12">
+          <div className="space-y-24 border-t border-black/10 pt-12 dark:border-white/10">
             
             {/* Section 01 */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -43,9 +28,9 @@ export default function PrivacyPage() {
                 <p className="text-xs text-gray-500 font-mono uppercase tracking-widest">/ 01 — Collection</p>
               </aside>
               <div className="md:col-span-8">
-                <p className="text-xl md:text-2xl font-extralight text-gray-300 leading-relaxed">
+                <p className="text-xl md:text-2xl font-extralight text-zinc-700 leading-relaxed dark:text-gray-300">
                   We believe in minimal data footprints. Snapmo only collects information essential to 
-                  <span className="text-white"> preserving your moments</span>. We do not track your movement 
+                  <span className="text-black dark:text-white"> preserving your moments</span>. We do not track your movement
                   outside of the application.
                 </p>
               </div>
@@ -72,8 +57,6 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      {/* Shared Footer Component */}
-      <Footer />
     </div>
   );
 }

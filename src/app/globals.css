@@ -118,7 +118,95 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-color: black;
+    transition: background-color 180ms ease-out, color 180ms ease-out;
+  }
+}
+
+@layer components {
+  .snapmo-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.75rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: none;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .snapmo-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .snapmo-button:focus-visible {
+    outline: 3px solid color-mix(in srgb, #71717a 45%, transparent);
+    outline-offset: 3px;
+  }
+
+  .snapmo-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .snapmo-button-primary {
+    border-color: rgb(255 255 255 / 14%);
+    background: rgb(24 24 27 / 86%);
+    color: white;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .snapmo-button-primary:hover:not(:disabled) {
+      border-color: rgb(255 255 255 / 24%);
+      background: rgb(39 39 42 / 92%);
+    }
+
+    .snapmo-button-secondary:hover:not(:disabled) {
+      border-color: rgb(24 24 27 / 20%);
+      background: rgb(255 255 255 / 86%);
+      color: #18181b;
+    }
+  }
+
+  .snapmo-button-secondary {
+    border-color: rgb(24 24 27 / 12%);
+    background: rgb(255 255 255 / 64%);
+    color: #3f3f46;
+  }
+
+  .snapmo-button-compact {
+    min-height: 2rem;
+    padding: 0.45rem 1rem;
+    font-size: 0.58rem;
+  }
+
+  .dark .snapmo-button-secondary {
+    border-color: rgb(255 255 255 / 14%);
+    background: rgb(39 39 42 / 62%);
+    color: white;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dark .snapmo-button-secondary:hover:not(:disabled) {
+      border-color: rgb(255 255 255 / 24%);
+      background: rgb(63 63 70 / 76%);
+    }
+
+    .dark .snapmo-button-primary:hover:not(:disabled) {
+      border-color: rgb(255 255 255 / 82%);
+      background: rgb(244 244 245 / 96%);
+    }
+  }
+
+  .dark .snapmo-button-primary {
+    border-color: rgb(255 255 255 / 65%);
+    background: rgb(255 255 255 / 90%);
+    color: #18181b;
   }
 }
 
@@ -133,4 +221,40 @@
 
 .animate-shine {
   animation: shine 5s linear infinite;
+}
+/* Print slot: the strip feeds out in short mechanical steps, then settles */
+@keyframes print-feed {
+  0% { transform: translateY(-105%) rotate(0deg); }
+  14% { transform: translateY(-88%) rotate(0deg); }
+  22% { transform: translateY(-88%) rotate(0deg); }
+  38% { transform: translateY(-62%) rotate(0deg); }
+  46% { transform: translateY(-62%) rotate(0deg); }
+  62% { transform: translateY(-36%) rotate(0deg); }
+  70% { transform: translateY(-36%) rotate(0deg); }
+  88% { transform: translateY(-6%) rotate(0deg); }
+  94% { transform: translateY(2%) rotate(-1.4deg); }
+  100% { transform: translateY(0) rotate(-1deg); }
+}
+
+@keyframes print-develop {
+  0% { filter: brightness(1.9) contrast(0.5) saturate(0); opacity: 0.35; }
+  100% { filter: none; opacity: 1; }
+}
+
+.animate-print-feed {
+  animation: print-feed 3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-print-develop {
+  animation: print-develop 3.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-print-feed {
+    animation: none;
+    transform: rotate(-1deg);
+  }
+  .animate-print-develop {
+    animation: none;
+  }
 }

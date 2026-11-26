@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import Link from "next/link";
 import type { StripLayout } from "@/lib/types";
 import { getStripWatermark } from "@/lib/stripWatermark";
 
@@ -53,12 +54,12 @@ async function composeStrip(photos: string[], layout: StripLayout) {
     );
   });
 
-  const watermark = getStripWatermark(layout.width, layout.height);
+  const watermark = getStripWatermark(layout.width, layout.height, layout.slots);
   ctx.save();
   ctx.font = `${watermark.fontSize * EXPORT_SCALE}px sans-serif`;
   ctx.textAlign = "right";
   ctx.textBaseline = "bottom";
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = `rgba(0,0,0,${watermark.opacity})`;
   ctx.fillText("snapmo", watermark.x * EXPORT_SCALE, watermark.y * EXPORT_SCALE);
   ctx.restore();
 
@@ -87,7 +88,7 @@ export default function StripPopup({ photos, layout, onClose, onRetake }: Props)
   const download = () => {
     if (!src) return;
     const link = document.createElement("a");
-    link.download = `snapmo-${Date.now()}.png`;
+    link.download = "snapmophotobooth.png";
     link.href = src;
     link.click();
   };
@@ -107,7 +108,7 @@ export default function StripPopup({ photos, layout, onClose, onRetake }: Props)
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute -top-1 -right-1 sm:-right-12 z-10 rounded-full border border-zinc-800 bg-black/60 p-2 text-zinc-400 hover:text-white transition"
+          className="snapmo-button snapmo-button-primary absolute -right-1 -top-1 z-10 size-11 rounded-full p-0 sm:-right-14"
         >
           <X className="h-4 w-4" />
         </button>
@@ -118,7 +119,7 @@ export default function StripPopup({ photos, layout, onClose, onRetake }: Props)
             <img
               src={src}
               alt="Your snapmo photo strip"
-              className="max-h-[calc(100dvh-11rem)] max-w-[min(90vw,32rem)] w-auto object-contain shadow-[0_25px_60px_rgba(0,0,0,0.7)]"
+              className="max-h-[calc(100dvh-15rem)] max-w-[min(82vw,26rem)] w-auto object-contain shadow-[0_25px_60px_rgba(0,0,0,0.7)]"
             />
           ) : (
             <div className="h-64 w-40 animate-pulse bg-zinc-900" />
@@ -129,19 +130,25 @@ export default function StripPopup({ photos, layout, onClose, onRetake }: Props)
           Press and hold to save
         </p>
 
-        <div className="mt-5 flex items-center gap-5">
-          <button
-            onClick={onRetake}
-            className="text-zinc-400 hover:text-white uppercase tracking-widest text-[10px] transition"
+        <div className="mt-5 grid w-[min(90vw,26.5rem)] grid-cols-3 gap-2 sm:gap-5">
+          <Link
+            href="/"
+            className="snapmo-button snapmo-button-secondary w-full px-3"
           >
-            Take again
-          </button>
+            Home
+          </Link>
           <button
             onClick={download}
             disabled={!src}
-            className="px-8 py-3 bg-white text-black rounded-full text-xs font-bold uppercase tracking-widest hover:bg-zinc-200 transition disabled:opacity-50"
+            className="snapmo-button snapmo-button-primary w-full px-3"
           >
             Download
+          </button>
+          <button
+            onClick={onRetake}
+            className="snapmo-button snapmo-button-secondary w-full px-3"
+          >
+            Retake
           </button>
         </div>
       </div>
