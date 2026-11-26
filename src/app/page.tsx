@@ -4,10 +4,8 @@ import Link from "next/link"; // Import the Link component
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import Noise from '@/components/ui/Noise'; 
 import { Passion_One, Inter, Dancing_Script } from "next/font/google";
-import DarkVeil from '@/components/ui/DarkVeil';
-import SiteNavigation from "@/components/shared/footer";
+import SiteNavigation from "@/components/navigation/SiteNavigation";
 import { cn } from "@/lib/utils";
 
 const passionOne = Passion_One({
@@ -22,7 +20,7 @@ const dancingScript = Dancing_Script({
   weight: ["700"],
 });
 
-const PhotoBooth3D = dynamic(() => import("@/components/PhotoBooth3D"), {
+const PhotoBooth3D = dynamic(() => import("@/features/booth/PhotoBooth3D"), {
   ssr: false,
   loading: () => <div className="h-[clamp(360px,62vh,640px)] w-full" />,
 });
@@ -34,7 +32,7 @@ export default function Home() {
     <h1
       className={cn(
         passionOne.className,
-        "text-[clamp(7rem,18vw,10rem)] md:text-[14rem] leading-[0.85] tracking-tighter text-white drop-shadow-2xl"
+        "text-[clamp(7rem,18vw,10rem)] md:text-[14rem] leading-[0.85] tracking-tighter text-zinc-950"
       )}
     >
       snapmo
@@ -43,23 +41,9 @@ export default function Home() {
 
   return (
     <div className={cn(
-      "relative flex flex-col min-h-dvh bg-[#020202] overflow-hidden selection:bg-white selection:text-black",
+      "relative flex min-h-dvh flex-col overflow-hidden selection:bg-black selection:text-white",
       inter.className
     )}>
-      
-      {/* Background Layers */}
-      <div className="absolute inset-0 z-0">
-        <DarkVeil />  {/* Use the DarkVeil component here */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60 z-[1]" />
-      </div>
-      
-      <Noise
-        patternSize={250}
-        patternScaleX={1}
-        patternScaleY={1}
-        patternRefreshInterval={2}
-        patternAlpha={15}
-      />
 
       <SiteNavigation />
 
@@ -74,7 +58,7 @@ export default function Home() {
               displayFont={passionOne.style.fontFamily}
               scriptFont={dancingScript.style.fontFamily}
               fallback={textTitle}
-              className="h-[clamp(360px,62vh,640px)] w-full outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded-3xl"
+              className="h-[clamp(360px,62vh,640px)] w-full rounded-3xl outline-none focus-visible:ring-1 focus-visible:ring-black/30"
             />
           </div>
 
@@ -84,7 +68,7 @@ export default function Home() {
             {/* Wrap the Button in Link to navigate to /strip */}
             <Link href="/strip">
               <Button 
-                className="px-8"
+                className="px-6 sm:px-8"
               >
                 Start
               </Button>

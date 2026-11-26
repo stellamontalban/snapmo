@@ -1,59 +1,74 @@
 import { cn } from '@/lib/utils';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/Accordion';
+
+const sections = [
+  {
+    title: 'Camera access',
+    content:
+      'Snapmo asks for camera access only after you select Enable Camera. It uses video without audio to frame and take your photos. Your live camera feed is not uploaded.',
+  },
+  {
+    title: 'Photo storage',
+    content:
+      'Captured photos are processed on your device and stored temporarily in the current tab’s browser session. They may remain after a page refresh, but are cleared when that browser session ends. Snapmo does not upload your photos to a server.',
+  },
+  {
+    title: 'Analytics',
+    content:
+      'Snapmo uses Vercel Analytics to understand visits and page usage. Analytics does not receive your camera feed or photo content.',
+  },
+  {
+    title: 'Your control',
+    content: (
+      <>
+        You can retake your photos, download the finished strip directly to your device, or remove temporary
+        photo data by closing the tab. For privacy questions, contact{' '}
+        <a
+          href="https://www.tiktok.com/@smdevlog"
+          className="text-zinc-950 underline decoration-black/20 underline-offset-4 transition-colors hover:decoration-black"
+        >
+          @smdevlog on TikTok
+        </a>
+        .
+      </>
+    ),
+  },
+] as const;
 
 export default function PrivacyPage() {
   const fadeIn = "animate-in fade-in duration-1000 fill-mode-both";
+  const slideUp = "slide-in-from-bottom-8 duration-700 ease-out";
   
   return (
-    <div className="flex flex-col min-h-screen bg-zinc-50 text-zinc-950 selection:bg-black selection:text-white dark:bg-[#050505] dark:text-white dark:selection:bg-white dark:selection:text-black">
+    <div className="flex flex-col min-h-screen bg-white text-zinc-950 selection:bg-black selection:text-white">
       
-      <main className="flex-grow flex flex-col items-center px-6 pt-40 pb-24">
+      <main className="flex-grow flex flex-col items-center px-6 pt-24 pb-24 sm:pt-28">
         <div className={cn("max-w-4xl w-full", fadeIn)}>
           
           {/* Hero Section */}
           <section className="mb-20">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-gray-500 mb-4 block">
-              Legal Framework
-            </span>
-            <h1 className="text-6xl md:text-8xl font-light tracking-tighter leading-none mb-12">
-              Privacy<span className="text-gray-600 italic">.</span>
+            <h1 className={cn("text-6xl md:text-8xl font-light tracking-tighter leading-none mb-12", slideUp)}>
+              Privacy Policy<span className="text-gray-600 italic">.</span>
             </h1>
           </section>
 
-          {/* Policy Content - Editorial Grid */}
-          <div className="space-y-24 border-t border-black/10 pt-12 dark:border-white/10">
-            
-            {/* Section 01 */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-              <aside className="md:col-span-4">
-                <p className="text-xs text-gray-500 font-mono uppercase tracking-widest">/ 01 — Collection</p>
-              </aside>
-              <div className="md:col-span-8">
-                <p className="text-xl md:text-2xl font-extralight text-zinc-700 leading-relaxed dark:text-gray-300">
-                  We believe in minimal data footprints. Snapmo only collects information essential to 
-                  <span className="text-black dark:text-white"> preserving your moments</span>. We do not track your movement
-                  outside of the application.
-                </p>
-              </div>
-            </div>
-
-            {/* Section 02 */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-              <aside className="md:col-span-4">
-                <p className="text-xs text-gray-500 font-mono uppercase tracking-widest">/ 02 — Usage</p>
-              </aside>
-              <div className="md:col-span-8 space-y-6 text-gray-400 text-sm leading-relaxed tracking-wide">
-                <p>
-                  Your data is yours. We use the information we collect to operate, maintain, and provide 
-                  the features of the Service. We do not sell your personal data to third parties.
-                </p>
-                <p>
-                  Encryption is applied to all sensitive data at rest and in transit, ensuring that 
-                  your memories remain private and secure.
-                </p>
-              </div>
-            </div>
-
-          </div>
+          <Accordion type="single" collapsible className="border-t border-[#f1f1f1]">
+            {sections.map(({ title, content }, index) => (
+              <AccordionItem key={title} value={`privacy-${index}`} className="border-[#f1f1f1]">
+                <AccordionTrigger className="py-8 text-base hover:no-underline md:text-lg">
+                  {title}
+                </AccordionTrigger>
+                <AccordionContent className="max-w-2xl pb-8 text-pretty text-base font-light leading-relaxed text-zinc-700 md:text-lg">
+                  {content}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </main>
 
