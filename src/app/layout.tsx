@@ -19,10 +19,13 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
     default: siteTitle,
-    template: "%s | SnapMo",
+    template: "%s | Snapmo Photobooth",
   },
   description: siteDescription,
   applicationName: siteName,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "photobooth",
     "digital photobooth",
@@ -30,6 +33,8 @@ export const metadata: Metadata = {
     "photobooth online",
     "online photo booth",
     "photo strip maker",
+    "Snapmo Photobooth",
+    "webcam photobooth",
   ],
   openGraph: {
     type: "website",
@@ -37,6 +42,7 @@ export const metadata: Metadata = {
     siteName,
     title: siteTitle,
     description: siteDescription,
+    url: "/",
   },
   twitter: {
     card: "summary",
