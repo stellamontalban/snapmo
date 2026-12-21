@@ -3,6 +3,7 @@ import { STRIP_TEMPLATES, type StripLayout } from "@/features/strip/stripTemplat
 import { useEffect, useRef, useState } from "react";
 import { getLoopedStripState } from "@/features/strip/stripCarousel";
 import { getStripPreviewFit } from "@/features/strip/stripLayout";
+import { Button } from "@/components/ui/button";
 
 const STRIPS = Object.values(STRIP_TEMPLATES);
 
@@ -68,12 +69,14 @@ export default function StripSelector({ onSelect }: Props) {
       </div>
 
       {/* Action Button */}
-      <button
+      <Button
+        variant="default"
+        size="sm"
         onClick={() => onSelect(STRIP_TEMPLATES[selectedId])}
-        className="snapmo-button snapmo-button-primary snapmo-button-compact min-h-11 px-6 sm:px-8"
+        className="min-h-11 px-6 sm:px-8"
       >
         Next
-      </button>
+      </Button>
     </div>
   );
 }
@@ -96,7 +99,7 @@ function StripPreview({ layout }: { layout: StripLayout }) {
         <span
           key={index}
           aria-hidden
-          className="absolute flex items-center justify-center overflow-hidden bg-zinc-200 text-lg font-black tabular-nums text-zinc-500 sm:text-xl"
+          className="absolute flex items-center justify-center overflow-hidden bg-zinc-200 text-sm font-black tabular-nums text-zinc-500 sm:text-lg"
           style={{
             left: `${(slot.x / layout.width) * 100}%`,
             top: `${(slot.y / layout.height) * 100}%`,

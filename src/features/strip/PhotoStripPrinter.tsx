@@ -6,6 +6,8 @@ import PhotoStripDialog from "@/features/strip/PhotoStripDialog";
 import { getStripPreviewSlots } from "@/features/strip/stripLayout";
 import { getStripWatermark } from "@/features/strip/stripWatermark";
 import { getPrintDevelopment } from "@/features/strip/printDevelopment";
+import styles from "@/features/strip/PhotoStripPrinter.module.css";
+import { Button } from "@/components/ui/button";
 
 const PRINT_SECONDS = 3;
 
@@ -72,7 +74,7 @@ export default function PhotoStripPrinter({ photos, layout, onRetake }: Props) {
       <div className="relative mt-10 w-full max-w-md overflow-hidden rounded-3xl border border-zinc-800 bg-black shadow-[inset_0_18px_30px_-12px_rgba(0,0,0,0.9)]">
         <div className="flex min-h-[180px] items-start justify-center bg-gradient-to-t from-white/20 via-white/5 to-black px-6 pb-6 pt-2">
           <div
-            className="relative animate-print-feed overflow-hidden bg-white shadow-[0_10px_20px_rgba(0,0,0,0.6)]"
+            className={`relative ${styles.feed} overflow-hidden bg-white shadow-[0_10px_20px_rgba(0,0,0,0.6)]`}
             style={{ width: layout.width * previewScale, height: layout.height * previewScale }}
           >
             {photos.map((src, i) => {
@@ -83,7 +85,7 @@ export default function PhotoStripPrinter({ photos, layout, onRetake }: Props) {
                   key={i}
                   src={src}
                   alt={`Print ${i + 1}`}
-                  className={`absolute object-cover ${development.className}`}
+                  className={`absolute object-cover ${development.className === "animate-print-develop" ? styles.develop : ""}`}
                   style={{ ...previewSlots[i], animationDelay: development.animationDelay }}
                 />
               );
@@ -117,15 +119,16 @@ export default function PhotoStripPrinter({ photos, layout, onRetake }: Props) {
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-3 bg-gradient-to-t from-zinc-800/80 to-transparent" />
       </div>
 
-      <button
+      <Button
+        variant="default"
         onClick={() => setCollected(true)}
         disabled={!ready}
-        className={`snapmo-button snapmo-button-primary mt-10 duration-700 ${
+        className={`mt-10 duration-700 ${
           ready ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
         }`}
       >
         Collect your strip
-      </button>
+      </Button>
       </div>
 
       {collected && (

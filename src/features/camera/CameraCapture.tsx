@@ -5,6 +5,7 @@ import type { StripLayout } from "@/features/strip/stripTemplates";
 import { applyClassicBooth, getPhotoFilterPreset, type PhotoFilter } from "@/features/camera/cameraFilters";
 import { encodeSessionPhoto, getLightweightPreviewFilter, getPortraitCrop } from "@/features/camera/cameraImage";
 import { getCaptureSlots } from "@/features/camera/captureProgress";
+import { Button } from "@/components/ui/button";
 
 const FILTERS: [string, PhotoFilter][] = [
   ["Original", "original"],
@@ -152,13 +153,6 @@ export default function CameraCapture({ layout, onComplete }: Props) {
 
   const busy = running || countdown !== null;
   const status = !cameraReady ? "off" : busy ? "red" : "green";
-  const pill = (active: boolean) =>
-    `snapmo-button snapmo-button-compact ${
-      active
-        ? "snapmo-button-primary"
-        : "snapmo-button-secondary"
-    }`;
-
   return (
     <div className="flex items-center justify-center min-h-dvh bg-zinc-100 p-4 pb-2 text-zinc-950">
       <audio ref={countdownSoundRef} src="/assets/sounds/camera-countdown.wav" preload="auto" />
@@ -211,12 +205,14 @@ export default function CameraCapture({ layout, onComplete }: Props) {
             {/* Enable Camera Overlay */}
             {!cameraReady && (
               <div className="absolute inset-0 flex items-center justify-center bg-white/80 z-40">
-                <button
+                <Button
+                  variant="default"
+                  size="default"
                   onClick={startCamera}
-                  className="snapmo-button snapmo-button-primary px-3 text-[0.54rem] tracking-[0.12em] sm:px-4"
+                  className="px-3 text-[0.54rem] tracking-[0.12em] sm:px-4"
                 >
                   Enable Camera
-                </button>
+                </Button>
               </div>
             )}
           </div>
@@ -225,9 +221,6 @@ export default function CameraCapture({ layout, onComplete }: Props) {
 
         {/* Captured photos land directly below the camera frame */}
         <div className="mt-4 flex flex-col items-center">
-          <p className="mb-2 text-[9px] uppercase tracking-[0.2em] text-zinc-500">
-              Photos preview here
-          </p>
           <div className="flex gap-2">
             {getCaptureSlots(totalPhotosNeeded, photos, running).map((slot) => (
               <div
@@ -252,14 +245,26 @@ export default function CameraCapture({ layout, onComplete }: Props) {
         </div>
 
         {/* Steps strip */}
-        <ol className="mt-4 grid w-full grid-cols-2 grid-rows-3 overflow-hidden rounded-3xl border-2 border-zinc-300 sm:grid-cols-4 sm:grid-rows-1">
+        <div className="mt-4 flex w-full flex-col items-center">
+        <Button
+          variant="default"
+          onClick={startSession}
+          disabled={!cameraReady || busy}
+          className="mb-3"
+        >
+          {photos.length > 0 && !busy ? "Retake" : "Capture"}
+        </Button>
+        <ol className="grid w-full grid-cols-2 grid-rows-3 overflow-hidden rounded-3xl border-2 border-zinc-300 sm:grid-cols-4 sm:grid-rows-1">
           <Step n={1} title="Pick a filter" className="row-span-3 border-r-2 sm:row-span-1">
             <div
               ref={filterListRef}
               onScroll={(event) => {
                 const list = event.currentTarget;
-                const loopHeight = list.scrollHeight / 3;
-                const itemHeight = loopHeight / FILTERS.length;
+                const firstItem = list.firstElementChild;
+                const itemHeight = firstItem instanceof HTMLElement
+                  ? firstItem.getBoundingClientRect().height + Number.parseFloat(getComputedStyle(list).rowGap || "0")
+                  : list.clientHeight / FILTERS.length;
+                const loopHeight = itemHeight * FILTERS.length;
                 let scrollTop = list.scrollTop;
 
                 if (scrollTop <= itemHeight) scrollTop += loopHeight;
@@ -267,15 +272,15 @@ export default function CameraCapture({ layout, onComplete }: Props) {
 
                 if (scrollTop !== list.scrollTop) list.scrollTop = scrollTop;
 
-                const centeredIndex = Math.round(
-                  (scrollTop + (list.clientHeight - itemHeight) / 2) / itemHeight,
-                );
+                const centeredIndex = Math.round((scrollTop + list.clientHeight / 2 - itemHeight / 2) / itemHeight);
                 setFilter(FILTERS[centeredIndex % FILTERS.length][1]);
               }}
-              className="mt-3 flex h-auto flex-col gap-1.5 overflow-visible sm:h-24 sm:gap-0 sm:overflow-y-auto sm:snap-y sm:snap-mandatory sm:overscroll-y-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="mt-3 flex h-auto flex-col gap-2 overflow-visible sm:h-24 sm:gap-1.5 sm:overflow-y-auto sm:snap-y sm:snap-mandatory sm:overscroll-y-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {[...FILTERS, ...FILTERS, ...FILTERS].map(([label, value], index) => (
-                <button
+                <Button
+                  variant={filter === value ? "default" : "outline"}
+                  size="sm"
                   key={`${value}-${index}`}
                   onClick={(event) => {
                     setFilter(value);
@@ -286,14 +291,14 @@ export default function CameraCapture({ layout, onComplete }: Props) {
                   }}
                   disabled={busy}
                   aria-pressed={filter === value}
-                  className={`${pill(filter === value)} min-h-11 w-full min-w-0 shrink-0 sm:min-h-8 sm:snap-center ${
+                  className={`min-h-11 w-full min-w-0 shrink-0 sm:min-h-8 sm:snap-center ${
                     index < FILTERS.length || index >= FILTERS.length * 2
                       ? "hidden sm:inline-flex"
                       : ""
                   }`}
                 >
                   {label}
-                </button>
+                </Button>
               ))}
             </div>
           </Step>
@@ -301,14 +306,7 @@ export default function CameraCapture({ layout, onComplete }: Props) {
           <Step n={3} title="Press Capture. Hold your pose on red." className="border-b-2 sm:border-b-0 sm:border-r-2" />
           <Step n={4} title={`Collect your ${totalPhotosNeeded} shots below.`} />
         </ol>
-
-        <button
-          onClick={startSession}
-          disabled={!cameraReady || busy}
-          className="snapmo-button snapmo-button-primary mt-3 self-end"
-        >
-          {photos.length > 0 && !busy ? "Retake" : "Capture"}
-        </button>
+        </div>
       </div>
     </div>
   );

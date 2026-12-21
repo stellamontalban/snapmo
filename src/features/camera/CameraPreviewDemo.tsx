@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { StripLayout } from "@/features/strip/stripTemplates";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import Noise from "@/components/ui/Noise";
 
@@ -89,16 +88,14 @@ export default function CameraPreviewDemo({ layout, onComplete }: { layout: Stri
         {!isCapturing && (
           <div className="flex gap-4 p-2 rounded-full border border-black/10">
             {FILTERS.map((f) => (
-              <button
+              <Button
+                variant={activeFilter === f.style ? "default" : "outline"}
+                size="sm"
                 key={f.name}
                 onClick={() => setActiveFilter(f.style)}
-                className={cn(
-                  "snapmo-button snapmo-button-compact",
-                  activeFilter === f.style ? "snapmo-button-primary" : "snapmo-button-secondary"
-                )}
               >
                 {f.name}
-              </button>
+              </Button>
             ))}
           </div>
         )}

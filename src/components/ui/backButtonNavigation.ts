@@ -1,4 +1,5 @@
 export function shouldShowBackButton(pathname: string) {
+  if (pathname === "/strip/collect") return false;
   return getBackDestination(pathname) !== null;
 }
 

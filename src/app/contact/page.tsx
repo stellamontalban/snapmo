@@ -14,7 +14,7 @@ export default function ContactPage() {
 
         <a
           href="https://www.tiktok.com/@smdevlog"
-          className="group mt-16 flex min-h-28 items-center justify-between gap-6 border-y border-[#f1f1f1] py-8 outline-none transition-colors hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4"
+          className="group mt-16 flex min-h-28 items-center justify-between gap-6 border-y border-[#f1f1f1] py-8 outline-none transition-colors hover:bg-zinc-50 focus-visible:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-4"
         >
           <span>
             <span className="block text-sm font-medium">TikTok</span>

@@ -1,0 +1,33 @@
+@keyframes print-feed {
+  0% { transform: translateY(-105%); }
+  14%, 22% { transform: translateY(-88%); }
+  38%, 46% { transform: translateY(-62%); }
+  62%, 70% { transform: translateY(-36%); }
+  88% { transform: translateY(-6%); }
+  94% { transform: translateY(2%) rotate(-1.4deg); }
+  100% { transform: translateY(0) rotate(-1deg); }
+}
+
+@keyframes print-develop {
+  0% { filter: brightness(1.9) contrast(0.5) saturate(0); opacity: 0.35; }
+  100% { filter: none; opacity: 1; }
+}
+
+.feed {
+  animation: print-feed 3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.develop {
+  animation: print-develop 3.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed {
+    animation: none;
+    transform: rotate(-1deg);
+  }
+
+  .develop {
+    animation: none;
+  }
+}

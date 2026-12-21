@@ -2,6 +2,7 @@
 
 import { ArrowLeft } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { getBackDestination, shouldShowBackButton } from "@/components/ui/backButtonNavigation";
 
 export default function BackButton() {
@@ -12,7 +13,9 @@ export default function BackButton() {
   if (!shouldShowBackButton(pathname)) return null;
 
   return (
-    <button
+    <Button
+      variant="default"
+      size="icon"
       type="button"
       onClick={() => {
         if (destination) router.push(destination);
@@ -21,13 +24,13 @@ export default function BackButton() {
       }}
       aria-label="Go back"
       title="Go back"
-      className="snapmo-button fixed z-[100] size-11 rounded-full border-zinc-950 bg-zinc-950 p-0 text-white shadow-sm hover:bg-zinc-800"
+      className="fixed z-[100] size-11 p-0 shadow-sm"
       style={{
         top: "calc(1rem + env(safe-area-inset-top, 0px))",
         left: "calc(1rem + env(safe-area-inset-left, 0px))",
       }}
     >
       <ArrowLeft aria-hidden className="size-4" />
-    </button>
+    </Button>
   );
 }
