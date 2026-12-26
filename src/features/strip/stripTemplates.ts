@@ -48,15 +48,15 @@ export const STRIP_TEMPLATES: Record<string, StripLayout> = {
     id: "landscape-4",
     name: "Horizontal Photo Strip",
     width: 1380,
-    height: 480,
+    height: 460,
     slots: createStripSlots({
       width: 1380,
-      height: 480,
+      height: 460,
       rows: 1,
       columns: 4,
       padding: { top: 17, right: 17, bottom: 17, left: 17 },
       rowGap: 0,
-      columnGap: 8,
+      columnGap: 16,
     }),
   },
 };

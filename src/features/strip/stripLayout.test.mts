@@ -38,6 +38,22 @@ test("all configured strip templates use consistent 3:4 photo slots", () => {
   });
 });
 
+test("horizontal frame fits four equal 3:4 photos within the frame", () => {
+  const horizontal = STRIP_TEMPLATES["landscape-4"];
+  assert.equal(horizontal.slots.length, 4);
+  horizontal.slots.forEach((slot) => {
+    closeTo(slot.w / slot.h, 3 / 4);
+    assert.ok(slot.x >= 0 && slot.y >= 0);
+    assert.ok(slot.x + slot.w <= horizontal.width);
+    assert.ok(slot.y + slot.h <= horizontal.height);
+  });
+  horizontal.slots.slice(1).forEach((slot, index) => {
+    closeTo(slot.w, horizontal.slots[0].w);
+    closeTo(slot.h, horizontal.slots[0].h);
+    assert.ok(slot.x > horizontal.slots[index].x + horizontal.slots[index].w);
+  });
+});
+
 test("includes the three supported four-photo arrangements", () => {
   assert.deepEqual(Object.keys(STRIP_TEMPLATES), [
     "2x6",

@@ -110,7 +110,7 @@ export default function PhotoStripPrinter({ photos, layout, onRetake }: Props) {
         {["left-[30%]", "left-[70%]"].map((pos) => (
           <span
             key={pos}
-            aria-hidden
+            aria-hidden="true"
             className={`absolute ${pos} top-0 bottom-0 w-[3px] -translate-x-1/2 rounded-full bg-gradient-to-r from-zinc-500 via-zinc-300 to-zinc-600 shadow-[2px_0_6px_rgba(0,0,0,0.6)]`}
           />
         ))}

@@ -83,7 +83,7 @@ export default function PhotoStripDialog({ photos, layout, onClose, onRetake }: 
             size="sm"
             onClick={() => src && downloadPhotoStrip(src)}
             disabled={!src}
-            className="border-white bg-white px-4 py-2 text-zinc-950 hover:bg-zinc-100"
+            className="border-2 border-red-700 bg-white px-4 py-2 text-zinc-950 hover:bg-zinc-100"
           >
             Download
           </Button>

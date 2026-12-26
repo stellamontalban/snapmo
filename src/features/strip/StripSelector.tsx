@@ -2,7 +2,6 @@
 import { STRIP_TEMPLATES, type StripLayout } from "@/features/strip/stripTemplates";
 import { useEffect, useRef, useState } from "react";
 import { getLoopedStripState } from "@/features/strip/stripCarousel";
-import { getStripPreviewFit } from "@/features/strip/stripLayout";
 import { Button } from "@/components/ui/button";
 
 const STRIPS = Object.values(STRIP_TEMPLATES);
@@ -13,6 +12,7 @@ interface Props {
 
 export default function StripSelector({ onSelect }: Props) {
   const wheelRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{ x: number; scrollLeft: number } | null>(null);
   const [selectedId, setSelectedId] = useState(STRIPS[0].id);
 
   useEffect(() => {
@@ -26,13 +26,25 @@ export default function StripSelector({ onSelect }: Props) {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-white text-zinc-950 p-8">
       {/* Aesthetic Header */}
-      <h1 className="text-2xl font-extralight tracking-[0.3em] uppercase mb-8 text-zinc-900">
+      <h1 className="mb-8 whitespace-nowrap text-center text-lg font-extralight uppercase tracking-[0.2em] text-zinc-900 sm:text-2xl sm:tracking-[0.3em]">
         Select Frame Style
       </h1>
 
       {/* Horizontal looping strip wheel */}
       <div
         ref={wheelRef}
+        onPointerDown={(event) => {
+          if (event.pointerType !== "mouse" || event.button !== 0) return;
+          dragRef.current = { x: event.clientX, scrollLeft: event.currentTarget.scrollLeft };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event) => {
+          if (dragRef.current) {
+            event.currentTarget.scrollLeft = dragRef.current.scrollLeft - (event.clientX - dragRef.current.x);
+          }
+        }}
+        onPointerUp={() => { dragRef.current = null; }}
+        onPointerCancel={() => { dragRef.current = null; }}
         onScroll={(event) => {
           const wheel = event.currentTarget;
           const state = getLoopedStripState(wheel.scrollLeft, wheel.clientWidth / 3, STRIPS.length, 3, false);
@@ -41,12 +53,12 @@ export default function StripSelector({ onSelect }: Props) {
         onScrollEnd={(event) => {
           const wheel = event.currentTarget;
           const state = getLoopedStripState(wheel.scrollLeft, wheel.clientWidth / 3, STRIPS.length, 3);
-          if (state.scrollOffset !== wheel.scrollLeft) wheel.scrollLeft = state.scrollOffset;
+          if (state.scrollOffset !== wheel.scrollLeft) wheel.scrollTo({ left: state.scrollOffset, behavior: "instant" });
         }}
         role="listbox"
         aria-label="Strip layout"
         tabIndex={0}
-        className="mb-8 flex h-[min(58vh,380px)] w-[min(76vw,32rem)] snap-x snap-mandatory overflow-x-auto overscroll-x-contain touch-pan-x outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mb-8 flex h-[min(58vh,380px)] w-[min(76vw,32rem)] cursor-grab select-none overflow-x-auto overscroll-x-contain touch-pan-x outline-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {[0, 1, 2].flatMap((cycle) => STRIPS.map((strip) => (
           <div
@@ -54,7 +66,7 @@ export default function StripSelector({ onSelect }: Props) {
             aria-hidden={cycle !== 1}
             role={cycle === 1 ? "option" : undefined}
             aria-selected={cycle === 1 ? selectedId === strip.id : undefined}
-            className={`flex h-full w-[calc(100%/3)] shrink-0 snap-center flex-col items-center justify-center px-1 transition-[opacity,transform] duration-200 ${
+            className={`flex h-full w-[calc(100%/3)] shrink-0 cursor-pointer flex-col items-center justify-center px-4 transition-[opacity,transform] duration-200 ${
               selectedId === strip.id ? "scale-100 opacity-100" : "scale-95 opacity-45"
             }`}
           >
@@ -82,17 +94,19 @@ export default function StripSelector({ onSelect }: Props) {
 }
 
 function StripPreview({ layout }: { layout: StripLayout }) {
-  const fit = getStripPreviewFit(layout.width, layout.height);
+  const previewWidth = 80;
+  const previewHeight = 184;
+  const scale = Math.min(previewWidth / layout.width, previewHeight / layout.height);
 
   return (
     <div
       role="img"
       aria-label={layout.name}
-      className="relative max-h-full max-w-full bg-white shadow-sm"
+      className="relative shrink-0 bg-white shadow-sm"
       style={{
         aspectRatio: `${layout.width} / ${layout.height}`,
-        width: fit === "width" ? "100%" : "auto",
-        height: fit === "height" ? "100%" : "auto",
+        width: layout.width * scale,
+        height: layout.height * scale,
       }}
     >
       {layout.slots.map((slot, index) => (

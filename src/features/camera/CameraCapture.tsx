@@ -22,6 +22,12 @@ interface Props {
 export default function CameraCapture({ layout, onComplete }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const filterListRef = useRef<HTMLDivElement>(null);
+  const filterDragRef = useRef<{
+    x: number;
+    y: number;
+    scrollTop: number;
+    axis: "horizontal" | "vertical" | null;
+  } | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const countdownSoundRef = useRef<HTMLAudioElement>(null);
   const startingRef = useRef(false);
@@ -258,6 +264,34 @@ export default function CameraCapture({ layout, onComplete }: Props) {
           <Step n={1} title="Pick a filter" className="row-span-3 border-r-2 sm:row-span-1">
             <div
               ref={filterListRef}
+              role="group"
+              aria-label="Photo filters"
+              onPointerDown={(event) => {
+                const list = event.currentTarget;
+                if (event.pointerType !== "mouse" || event.button !== 0 || list.scrollHeight <= list.clientHeight) return;
+                filterDragRef.current = {
+                  x: event.clientX,
+                  y: event.clientY,
+                  scrollTop: list.scrollTop,
+                  axis: null,
+                };
+              }}
+              onPointerMove={(event) => {
+                const drag = filterDragRef.current;
+                if (!drag) return;
+                const deltaX = event.clientX - drag.x;
+                const deltaY = event.clientY - drag.y;
+                if (!drag.axis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 4) {
+                  drag.axis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                }
+                if (drag.axis) {
+                  const delta = drag.axis === "horizontal" ? deltaX : deltaY;
+                  event.currentTarget.scrollTop = drag.scrollTop - delta;
+                }
+              }}
+              onPointerUp={() => { filterDragRef.current = null; }}
+              onPointerCancel={() => { filterDragRef.current = null; }}
               onScroll={(event) => {
                 const list = event.currentTarget;
                 const firstItem = list.firstElementChild;
@@ -275,7 +309,7 @@ export default function CameraCapture({ layout, onComplete }: Props) {
                 const centeredIndex = Math.round((scrollTop + list.clientHeight / 2 - itemHeight / 2) / itemHeight);
                 setFilter(FILTERS[centeredIndex % FILTERS.length][1]);
               }}
-              className="mt-3 flex h-auto flex-col gap-2 overflow-visible sm:h-24 sm:gap-1.5 sm:overflow-y-auto sm:snap-y sm:snap-mandatory sm:overscroll-y-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="mt-3 flex h-32 cursor-grab select-none flex-col gap-2 overflow-y-auto overscroll-y-contain active:cursor-grabbing touch-pan-y sm:h-24 sm:gap-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {[...FILTERS, ...FILTERS, ...FILTERS].map(([label, value], index) => (
                 <Button
@@ -291,11 +325,7 @@ export default function CameraCapture({ layout, onComplete }: Props) {
                   }}
                   disabled={busy}
                   aria-pressed={filter === value}
-                  className={`min-h-11 w-full min-w-0 shrink-0 sm:min-h-8 sm:snap-center ${
-                    index < FILTERS.length || index >= FILTERS.length * 2
-                      ? "hidden sm:inline-flex"
-                      : ""
-                  }`}
+                  className="min-h-11 w-full min-w-0 shrink-0 sm:min-h-8"
                 >
                   {label}
                 </Button>

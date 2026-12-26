@@ -23,6 +23,14 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: siteName,
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: siteName,
+  },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
   alternates: {
     canonical: "/",
   },
