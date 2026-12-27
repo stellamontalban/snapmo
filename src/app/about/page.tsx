@@ -21,7 +21,7 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 border-t border-black/10 pt-12">
             <aside className="md:col-span-4">
-              <p className="text-sm text-gray-500 font-mono italic">/ 01 — Mission</p>
+              <p className="text-sm text-gray-500 italic">/ 01 — Mission</p>
             </aside>
             
             <div className="md:col-span-8 space-y-12 text-zinc-700">

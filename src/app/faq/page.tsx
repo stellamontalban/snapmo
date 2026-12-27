@@ -46,6 +46,11 @@ const questions = [
     answer:
       "Select Download after collecting your strip. Your browser will save the PNG to its usual downloads location or ask you where to save it, depending on your device settings.",
   },
+  {
+    question: "Can I install Snapmo or use it offline?",
+    answer:
+      "If your browser supports installation, use its Install app or Add to Home Screen option to add Snapmo to your device. Snapmo can load cached pages while you’re offline, but some features may still need an internet connection. If a page isn’t available, reconnect and try again.",
+  },
 ] as const;
 
 export default function FaqPage() {

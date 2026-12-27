@@ -4,7 +4,7 @@ import Link from "next/link"; // Import the Link component
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Passion_One, Inter, Dancing_Script } from "next/font/google";
+import { Passion_One, Dancing_Script } from "next/font/google";
 import SiteNavigation from "@/components/navigation/SiteNavigation";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +12,6 @@ const passionOne = Passion_One({
   subsets: ["latin"],
   weight: ["900"],
 });
-
-const inter = Inter({ subsets: ["latin"] });
 
 const dancingScript = Dancing_Script({
   subsets: ["latin"],
@@ -40,10 +38,7 @@ export default function Home() {
   );
 
   return (
-    <div className={cn(
-      "relative flex min-h-dvh flex-col overflow-hidden selection:bg-black selection:text-white",
-      inter.className
-    )}>
+    <div className="relative flex min-h-dvh flex-col overflow-hidden selection:bg-black selection:text-white">
 
       <SiteNavigation />
 

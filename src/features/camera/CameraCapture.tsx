@@ -261,7 +261,7 @@ export default function CameraCapture({ layout, onComplete }: Props) {
           {photos.length > 0 && !busy ? "Retake" : "Capture"}
         </Button>
         <ol className="grid w-full grid-cols-2 grid-rows-3 overflow-hidden rounded-3xl border-2 border-zinc-300 sm:grid-cols-4 sm:grid-rows-1">
-          <Step n={1} title="Pick a filter" className="row-span-3 border-r-2 sm:row-span-1">
+          <Step n={1} title="Pick a filter" className="relative row-span-3 border-r-2 sm:static sm:row-span-1">
             <div
               ref={filterListRef}
               role="group"
@@ -309,7 +309,7 @@ export default function CameraCapture({ layout, onComplete }: Props) {
                 const centeredIndex = Math.round((scrollTop + list.clientHeight / 2 - itemHeight / 2) / itemHeight);
                 setFilter(FILTERS[centeredIndex % FILTERS.length][1]);
               }}
-              className="mt-3 flex h-32 cursor-grab select-none flex-col gap-2 overflow-y-auto overscroll-y-contain active:cursor-grabbing touch-pan-y sm:h-24 sm:gap-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="absolute inset-x-4 bottom-4 top-[4.625rem] flex cursor-grab select-none flex-col gap-2 overflow-y-auto overscroll-y-contain active:cursor-grabbing touch-pan-y sm:static sm:mt-3 sm:h-24 sm:gap-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {[...FILTERS, ...FILTERS, ...FILTERS].map(([label, value], index) => (
                 <Button

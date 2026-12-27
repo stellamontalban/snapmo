@@ -18,6 +18,11 @@ const sections = [
       'Captured photos are processed on your device and stored temporarily in the current tab’s browser session. They may remain after a page refresh, but are cleared when that browser session ends. Snapmo does not upload your photos to a server.',
   },
   {
+    title: 'Offline app data',
+    content:
+      'Snapmo’s service worker stores app pages and resources in your browser cache so they can load offline. This cache does not include your camera feed or captured photos; photos are kept separately in temporary session storage.',
+  },
+  {
     title: 'Analytics',
     content:
       'Snapmo uses Vercel Analytics to understand visits and page usage. Analytics does not receive your camera feed or photo content.',
